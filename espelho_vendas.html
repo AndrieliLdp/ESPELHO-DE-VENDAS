@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao-espelho" content="20261215092401">
+<meta name="versao-espelho" content="20261215093239">
 <title>Espelho de Vendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,50 +117,70 @@ h1 {
 }
 .atualizado strong { color: var(--text); font-weight: 600; }
 
-section.resumo {
+.faixa-titulo {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 1.75rem;
-  box-shadow: var(--shadow);
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.6rem;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
-section.resumo-fracoes, section.resumo-vagas { margin-top: -0.75rem; }
-section.resumo-fracoes .tile .num, section.resumo-vagas .tile .num { font-size: 1.5rem; }
+.faixa-titulo::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+section.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+section.resumo-fracoes .tile .num, section.resumo-vagas .tile .num { font-size: 1.7rem; }
 .tile {
+  --tile-cor: var(--accent-deep);
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
-  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.15rem 1.3rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  flex: 1 1 150px;
+  gap: 0.2rem;
 }
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tile-cor); }
 .tile .num {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 1.9rem;
+  font-size: 2.1rem;
   font-weight: 500;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 .tile .lbl {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
 }
-.tile .vgv { font-size: 0.82rem; color: var(--text); font-variant-numeric: tabular-nums; }
-.tile .vgv b { font-weight: 500; color: var(--text-muted); margin-right: 0.25rem; }
-.tile .vgv-obs { font-size: 0.72rem; color: var(--text-muted); }
+.tile .tile-pct { display: flex; align-items: center; gap: 0.55rem; margin-top: 0.35rem; font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile .tile-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.tile .tile-bar span { display: block; height: 100%; border-radius: 3px; background: var(--tile-cor); }
+.tile .vgv { font-size: 0.95rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .vgv b { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.tile .lbl + .vgv, .tile .tile-pct + .vgv { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--border); }
+.tile .vgv-obs { font-size: 0.7rem; color: var(--text-muted); }
 .barra-mes { background: var(--border); border-radius: 4px; height: 10px; min-width: 120px; overflow: hidden; }
 .barra-mes span { display: block; height: 100%; background: var(--ok); border-radius: 4px; }
 td.col-barra { width: 40%; }
-.tile.total .num { color: var(--accent-deep); }
-.tile.d .num { color: var(--ok); }
-.tile.p .num { color: var(--warn); }
-.tile.v .num { color: var(--sold); }
-.tile.b .num { color: var(--blocked); }
+.tile.total { --tile-cor: var(--accent-deep); }
+.tile.d { --tile-cor: var(--ok); }
+.tile.p { --tile-cor: var(--warn); }
+.tile.v { --tile-cor: var(--sold); }
+.tile.b { --tile-cor: var(--blocked); }
+.tile .num { color: var(--tile-cor); }
 
 .barra-geral {
   display: flex;
@@ -669,9 +689,10 @@ footer {
     <span class="eyebrow">Kempinski Laje de Pedra · Canela</span>
     <h1>Espelho de Vendas</h1>
   </div>
-  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:23</strong></div>
+  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:32</strong></div>
 </header>
 
+<h3 class="faixa-titulo">Apartamentos</h3>
 <section class="resumo">
   <div class="tile total"><span class="num">357</span><span class="lbl">Apartamentos (sem vagas)</span><span class="vgv"><b>VGV total</b> R$ 1,06 bi</span><span class="vgv-obs">+ 1.629 frações sem preço no sistema</span></div>
   <div class="tile d"><span class="num">52</span><span class="lbl">Disponível</span><span class="vgv"><b>VGV a vender</b> R$ 391,6 mi</span></div>
@@ -679,18 +700,38 @@ footer {
   <div class="tile v"><span class="num">62</span><span class="lbl">Vendido</span><span class="vgv"><b>VGV vendido</b> R$ 274,2 mi</span><span class="vgv-obs">+ 9 frações sem preço no sistema</span></div>
   <div class="tile b"><span class="num">168</span><span class="lbl">Bloqueado</span><span class="vgv"><b>VGV</b> R$ 45,5 mi</span><span class="vgv-obs">+ 1.620 frações sem preço no sistema</span></div>
 </section>
+<h3 class="faixa-titulo">Frações (semanas)</h3>
 <section class="resumo resumo-fracoes">
   <div class="tile total"><span class="num">3.078</span><span class="lbl">Frações totais</span><span class="vgv"><b>VGV total</b> R$ 1,06 bi</span><span class="vgv-obs">+ 1.629 frações sem preço no sistema</span></div>
   <div class="tile d"><span class="num">595</span><span class="lbl">Frações disponíveis</span><span class="vgv"><b>VGV a vender</b> R$ 558,2 mi</span></div>
   <div class="tile v"><span class="num">806</span><span class="lbl">Frações vendidas</span><span class="vgv"><b>VGV vendido</b> R$ 443,9 mi</span><span class="vgv-obs">+ 9 frações sem preço no sistema</span></div>
   <div class="tile b"><span class="num">1.677</span><span class="lbl">Frações bloqueadas</span><span class="vgv"><b>VGV</b> R$ 53,8 mi</span><span class="vgv-obs">+ 1.620 frações sem preço no sistema</span></div>
 </section>
+<h3 class="faixa-titulo">Vagas de garagem</h3>
 <section class="resumo resumo-vagas">
   <div class="tile total"><span class="num">28</span><span class="lbl">Vagas totais</span><span class="vgv"><b>VGV</b> R$ 2,6 mi</span><span class="vgv-obs">+ 16 vagas sem preço no sistema</span></div>
   <div class="tile d"><span class="num">8</span><span class="lbl">Vagas disponíveis</span><span class="vgv"><b>VGV</b> sem preço no sistema</span></div>
   <div class="tile v"><span class="num">14</span><span class="lbl">Vagas vendidas</span><span class="vgv"><b>VGV vendido</b> R$ 2,6 mi</span><span class="vgv-obs">+ 2 vagas sem preço no sistema</span></div>
   <div class="tile b"><span class="num">6</span><span class="lbl">Vagas bloqueadas</span><span class="vgv"><b>VGV</b> sem preço no sistema</span></div>
 </section>
+<script>
+// % de cada quadro sobre o total da faixa (primeiro quadro), em barra fina
+document.querySelectorAll('section.resumo').forEach(function(sec) {
+  var tiles = sec.querySelectorAll('.tile');
+  var num = function(t) { return parseInt(t.querySelector('.num').textContent.split('.').join(''), 10) || 0; };
+  var total = tiles.length ? num(tiles[0]) : 0;
+  if (!total) return;
+  tiles.forEach(function(t, i) {
+    if (i === 0) return;
+    var p = num(t) / total * 100;
+    var d = document.createElement('div');
+    d.className = 'tile-pct';
+    d.innerHTML = '<div class="tile-bar"><span style="width:' + p.toFixed(1) + '%"></span></div><span>' +
+                  p.toFixed(1).replace('.', ',') + '% do total</span>';
+    t.querySelector('.lbl').after(d);
+  });
+});
+</script>
 
 
 <div class="barra-geral">
