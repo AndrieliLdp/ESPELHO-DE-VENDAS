@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao-espelho" content="20261215093735">
+<meta name="versao-espelho" content="20261215094538">
 <title>Espelho de Vendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,8 +121,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  margin: 0 0 0.6rem;
-  font-family: "IBM Plex Sans", sans-serif;
+  margin: 0 0 0.55rem;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -131,47 +130,60 @@ h1 {
 }
 .faixa-titulo::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 section.resumo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1.6rem;
-}
-section.resumo-fracoes .tile .num, section.resumo-vagas .tile .num { font-size: 1.7rem; }
-.tile {
-  --tile-cor: var(--accent-deep);
-  position: relative;
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: var(--shadow);
-  padding: 1.15rem 1.3rem 1rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.resumo-bar { flex: 0 0 100%; display: flex; gap: 3px; height: 10px; }
+.resumo-bar span { display: block; height: 100%; min-width: 4px; border-radius: 5px; background: var(--tile-cor); }
+.tile {
+  --tile-cor: var(--accent-deep);
+  flex: 1 1 150px;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
+  padding: 0.1rem 1.3rem;
+  border-left: 1px solid var(--border);
 }
-.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tile-cor); }
-.tile .num {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 2.1rem;
-  font-weight: 500;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
+.tile.total { flex: 1.3 1 200px; border-left: 0; padding-left: 0.2rem; }
 .tile .lbl {
-  font-size: 0.74rem;
+  order: 0;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.tile .tile-pct { display: flex; align-items: center; gap: 0.55rem; margin-top: 0.35rem; font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tile .tile-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
-.tile .tile-bar span { display: block; height: 100%; border-radius: 3px; background: var(--tile-cor); }
-.tile .vgv { font-size: 0.95rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-.tile .vgv b { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-.tile .lbl + .vgv, .tile .tile-pct + .vgv { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--border); }
-.tile .vgv-obs { font-size: 0.7rem; color: var(--text-muted); }
+.tile .lbl::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--tile-cor);
+}
+.tile .num {
+  order: 1;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.tile.total .num { font-size: 2.4rem; }
+.tile .tile-pct { order: 2; font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.tile .vgv { order: 3; margin-top: 0.6rem; font-size: 1rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .vgv b { display: block; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.tile .vgv-obs { order: 4; font-size: 0.7rem; color: var(--text-muted); }
+@media (max-width: 760px) { .tile, .tile.total { flex: 1 1 40%; border-left: 0; padding: 0.2rem 0.4rem; } }
 .barra-mes { background: var(--border); border-radius: 4px; height: 10px; min-width: 120px; overflow: hidden; }
 .barra-mes span { display: block; height: 100%; background: var(--ok); border-radius: 4px; }
 td.col-barra { width: 40%; }
@@ -180,7 +192,6 @@ td.col-barra { width: 40%; }
 .tile.p { --tile-cor: var(--warn); }
 .tile.v { --tile-cor: var(--sold); }
 .tile.b { --tile-cor: var(--blocked); }
-.tile .num { color: var(--tile-cor); }
 
 .barra-geral {
   display: flex;
@@ -689,7 +700,7 @@ footer {
     <span class="eyebrow">Kempinski Laje de Pedra · Canela</span>
     <h1>Espelho de Vendas</h1>
   </div>
-  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:37</strong></div>
+  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:45</strong></div>
 </header>
 
 <h3 class="faixa-titulo">Apartamentos</h3>
@@ -715,21 +726,29 @@ footer {
   <div class="tile b"><span class="num">6</span><span class="lbl">Vagas bloqueadas</span><span class="vgv"><b>VGV</b> sem preço no sistema</span></div>
 </section>
 <script>
-// % de cada quadro sobre o total da faixa (primeiro quadro), em barra fina
+// barra unica com a divisao do total (disponivel / parcial / vendido / bloqueado) e % de cada quadro
 document.querySelectorAll('section.resumo').forEach(function(sec) {
   var tiles = sec.querySelectorAll('.tile');
   var num = function(t) { return parseInt(t.querySelector('.num').textContent.split('.').join(''), 10) || 0; };
   var total = tiles.length ? num(tiles[0]) : 0;
   if (!total) return;
+  var bar = document.createElement('div');
+  bar.className = 'resumo-bar';
   tiles.forEach(function(t, i) {
     if (i === 0) return;
     var p = num(t) / total * 100;
+    var txt = p.toFixed(1).replace('.', ',') + '% do total';
     var d = document.createElement('div');
     d.className = 'tile-pct';
-    d.innerHTML = '<div class="tile-bar"><span style="width:' + p.toFixed(1) + '%"></span></div><span>' +
-                  p.toFixed(1).replace('.', ',') + '% do total</span>';
-    t.querySelector('.lbl').after(d);
+    d.textContent = txt;
+    t.querySelector('.num').after(d);
+    var seg = document.createElement('span');
+    seg.style.width = p.toFixed(2) + '%';
+    seg.style.background = getComputedStyle(t).getPropertyValue('--tile-cor');
+    seg.title = t.querySelector('.lbl').textContent + ': ' + num(t) + ' (' + txt + ')';
+    if (num(t) > 0) bar.appendChild(seg);
   });
+  sec.insertBefore(bar, sec.firstChild);
 });
 </script>
 
