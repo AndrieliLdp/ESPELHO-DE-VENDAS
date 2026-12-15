@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao-espelho" content="20261215094538">
+<meta name="versao-espelho" content="20261215095254">
 <title>Espelho de Vendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,6 +129,24 @@ h1 {
   color: var(--text-muted);
 }
 .faixa-titulo::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.faixa-titulo { cursor: pointer; user-select: none; }
+.faixa-titulo::before { content: "BE"; font-size: 0.85rem; transition: transform 0.15s; }
+.faixa-titulo.recolhida::before { transform: rotate(-90deg); }
+.faixa-titulo.recolhida { margin-bottom: 1rem; }
+section.resumo.recolhida { display: none; }
+.faixa-acoes { display: flex; justify-content: flex-end; margin: 0 0 0.5rem; }
+.btn-resumo {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.btn-resumo:hover { border-color: var(--accent-deep); }
+@media print { .faixa-acoes { display: none; } }
 section.resumo {
   display: flex;
   flex-wrap: wrap;
@@ -700,10 +718,11 @@ footer {
     <span class="eyebrow">Kempinski Laje de Pedra · Canela</span>
     <h1>Espelho de Vendas</h1>
   </div>
-  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:45</strong></div>
+  <div class="atualizado">Atualizado em<br><strong>15/12/2026 às 09:52</strong></div>
 </header>
 
-<h3 class="faixa-titulo">Apartamentos</h3>
+<div class="faixa-acoes"><button type="button" id="btn-resumo" class="btn-resumo">Recolher resumo</button></div>
+<h3 class="faixa-titulo" tabindex="0" role="button" aria-expanded="true" title="Clique para recolher ou expandir">Apartamentos</h3>
 <section class="resumo">
   <div class="tile total"><span class="num">357</span><span class="lbl">Apartamentos (sem vagas)</span><span class="vgv"><b>VGV total</b> R$ 1,06 bi</span><span class="vgv-obs">+ 1.629 frações sem preço no sistema</span></div>
   <div class="tile d"><span class="num">52</span><span class="lbl">Disponível</span><span class="vgv"><b>VGV a vender</b> R$ 391,6 mi</span></div>
@@ -711,14 +730,14 @@ footer {
   <div class="tile v"><span class="num">62</span><span class="lbl">Vendido</span><span class="vgv"><b>VGV vendido</b> R$ 274,2 mi</span><span class="vgv-obs">+ 9 frações sem preço no sistema</span></div>
   <div class="tile b"><span class="num">168</span><span class="lbl">Bloqueado</span><span class="vgv"><b>VGV</b> R$ 45,5 mi</span><span class="vgv-obs">+ 1.620 frações sem preço no sistema</span></div>
 </section>
-<h3 class="faixa-titulo">Frações (semanas)</h3>
+<h3 class="faixa-titulo" tabindex="0" role="button" aria-expanded="true" title="Clique para recolher ou expandir">Frações (semanas)</h3>
 <section class="resumo resumo-fracoes">
   <div class="tile total"><span class="num">3.078</span><span class="lbl">Frações totais</span><span class="vgv"><b>VGV total</b> R$ 1,06 bi</span><span class="vgv-obs">+ 1.629 frações sem preço no sistema</span></div>
   <div class="tile d"><span class="num">595</span><span class="lbl">Frações disponíveis</span><span class="vgv"><b>VGV a vender</b> R$ 558,2 mi</span></div>
   <div class="tile v"><span class="num">806</span><span class="lbl">Frações vendidas</span><span class="vgv"><b>VGV vendido</b> R$ 443,9 mi</span><span class="vgv-obs">+ 9 frações sem preço no sistema</span></div>
   <div class="tile b"><span class="num">1.677</span><span class="lbl">Frações bloqueadas</span><span class="vgv"><b>VGV</b> R$ 53,8 mi</span><span class="vgv-obs">+ 1.620 frações sem preço no sistema</span></div>
 </section>
-<h3 class="faixa-titulo">Vagas de garagem</h3>
+<h3 class="faixa-titulo" tabindex="0" role="button" aria-expanded="true" title="Clique para recolher ou expandir">Vagas de garagem</h3>
 <section class="resumo resumo-vagas">
   <div class="tile total"><span class="num">28</span><span class="lbl">Vagas totais</span><span class="vgv"><b>VGV</b> R$ 2,6 mi</span><span class="vgv-obs">+ 16 vagas sem preço no sistema</span></div>
   <div class="tile d"><span class="num">8</span><span class="lbl">Vagas disponíveis</span><span class="vgv"><b>VGV</b> sem preço no sistema</span></div>
@@ -750,6 +769,37 @@ document.querySelectorAll('section.resumo').forEach(function(sec) {
   });
   sec.insertBefore(bar, sec.firstChild);
 });
+// recolher / expandir o resumo (cada faixa pelo titulo, todas pelo botao); lembra a escolha neste navegador
+(function() {
+  var titulos = Array.prototype.slice.call(document.querySelectorAll('.faixa-titulo'));
+  var btn = document.getElementById('btn-resumo');
+  if (!titulos.length || !btn) return;
+  function aplicar(t, rec) {
+    t.classList.toggle('recolhida', rec);
+    t.setAttribute('aria-expanded', rec ? 'false' : 'true');
+    var sec = t.nextElementSibling;
+    if (sec) sec.classList.toggle('recolhida', rec);
+  }
+  function sincronizar() {
+    var todas = titulos.every(function(t) { return t.classList.contains('recolhida'); });
+    btn.textContent = todas ? 'Expandir resumo' : 'Recolher resumo';
+    try { localStorage.setItem('ev_resumo', JSON.stringify(titulos.map(function(t) { return t.classList.contains('recolhida'); }))); } catch (e) {}
+  }
+  try {
+    var salvo = JSON.parse(localStorage.getItem('ev_resumo') || 'null');
+    if (salvo && salvo.length === titulos.length) titulos.forEach(function(t, i) { aplicar(t, !!salvo[i]); });
+  } catch (e) {}
+  titulos.forEach(function(t) {
+    t.addEventListener('click', function() { aplicar(t, !t.classList.contains('recolhida')); sincronizar(); });
+    t.addEventListener('keydown', function(ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); t.click(); } });
+  });
+  btn.addEventListener('click', function() {
+    var todas = titulos.every(function(t) { return t.classList.contains('recolhida'); });
+    titulos.forEach(function(t) { aplicar(t, !todas); });
+    sincronizar();
+  });
+  sincronizar();
+})();
 </script>
 
 
